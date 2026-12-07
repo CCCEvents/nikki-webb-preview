@@ -81,3 +81,72 @@ var PAGES = [
     });
   });
 })();
+
+
+/* ---------- Click-to-enlarge lightbox ---------- */
+(function () {
+  var box = document.createElement("div");
+  box.id = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><div class="lb-main"></div><div class="lb-thumbs" hidden></div>';
+  document.body.appendChild(box);
+  var main = box.querySelector(".lb-main");
+  var thumbs = box.querySelector(".lb-thumbs");
+  var lastFocus = null;
+
+  function close() {
+    box.classList.remove("open");
+    main.innerHTML = "";
+    thumbs.innerHTML = "";
+    thumbs.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function show(src, alt, group) {
+    main.innerHTML = "";
+    var img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    main.appendChild(img);
+    thumbs.innerHTML = "";
+    if (group && group.length > 1) {
+      thumbs.hidden = false;
+      group.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        if (s === src) b.className = "on";
+        b.innerHTML = '<img src="' + s + '" alt="">';
+        b.addEventListener("click", function () { show(s, alt, group); });
+        thumbs.appendChild(b);
+      });
+    } else {
+      thumbs.hidden = true;
+    }
+  }
+  function openFrom(el) {
+    var img = el.tagName === "IMG" ? el : el.querySelector("img");
+    if (!img || !img.getAttribute("src")) return;
+    var group = [];
+    var wrap = el.closest(".work, .card, .collage, .pic-group");
+    if (wrap) {
+      wrap.querySelectorAll("img").forEach(function (i) {
+        if (i.getAttribute("src")) group.push(i.getAttribute("src"));
+      });
+    }
+    lastFocus = document.activeElement;
+    show(img.getAttribute("src"), img.alt, group);
+    box.classList.add("open");
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lb-x").focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".lb-x") || (e.target === box)) { close(); return; }
+    var hit = e.target.closest(".ph > img, .extras img");
+    if (hit) { e.preventDefault(); openFrom(hit); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("open")) close();
+  });
+})();

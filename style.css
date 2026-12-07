@@ -217,3 +217,53 @@ footer.site-foot .hand { font-family: var(--font-hand); font-size: 1.5rem; color
   padding: .35rem .7rem; border-radius: 999px; letter-spacing: .02em;
 }
 body.menu-open .draft-badge { visibility: hidden; }
+
+
+/* ---------- Photos, video, lightbox ---------- */
+.ph { overflow: hidden; }
+.ph > img, .ph > video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: inherit; z-index: 1;
+}
+.ph > img { cursor: zoom-in; }
+.ph-label { position: relative; z-index: 0; }
+.ph.has-more::after {
+  content: "+"; position: absolute; right: .45rem; bottom: .45rem; z-index: 2;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: rgba(43,36,32,.75); color: #fff;
+  font: 700 12px/1.5rem system-ui, sans-serif; text-align: center;
+  pointer-events: none;
+}
+.work-video .ph > video { background: #1a1512; }
+.extras { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.extras img {
+  width: 4.4rem; height: 4.4rem; object-fit: cover; border-radius: 4px;
+  cursor: zoom-in; box-shadow: 0 4px 10px -6px rgba(43,36,32,.4);
+}
+
+#lightbox {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(43,36,32,.88); align-items: center; justify-content: center;
+  padding: 2rem 1rem;
+}
+#lightbox.open { display: flex; }
+#lightbox img, #lightbox video {
+  max-width: min(1100px, 100%); max-height: 88vh; object-fit: contain;
+  border-radius: 4px;
+}
+#lightbox button.lb-x {
+  position: fixed; top: 1rem; right: 1rem; z-index: 301;
+  width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  border: 0; background: #f6efe3; color: #2b2420;
+  font-size: 1.5rem; cursor: pointer;
+}
+#lightbox .lb-thumbs {
+  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: .4rem;
+}
+#lightbox .lb-thumbs button {
+  width: 3.4rem; height: 3.4rem; padding: 0; border: 2px solid transparent;
+  border-radius: 3px; overflow: hidden; cursor: pointer; background: none;
+}
+#lightbox .lb-thumbs button.on { border-color: #fff; }
+#lightbox .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
