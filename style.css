@@ -1,0 +1,174 @@
+/* ==========================================================================
+   NIKKI WEBB — STYLE SHEET
+   You normally don't need to touch this file.
+   Colours for each page are in the "PAGE COLOURS" section just below.
+   ========================================================================== */
+
+:root {
+  --paper: #f6efe3;
+  --paper-deep: #efe5d3;
+  --ink: #2b2420;
+  --ink-soft: #6a5d52;
+  --accent: #c4573a;          /* changed per page, see below */
+  --font-head: "Fraunces", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+
+/* ---------- PAGE COLOURS (one per page) ---------- */
+body.page-home      { --accent: #c4573a; } /* terracotta */
+body.page-artwork   { --accent: #d99a12; } /* marigold  */
+body.page-projects  { --accent: #6b7f3f; } /* moss      */
+body.page-workshops { --accent: #cf6d86; } /* rose      */
+body.page-other     { --accent: #4f95c9; } /* sky blue  */
+body.page-about     { --accent: #7a3b69; } /* plum      */
+body.page-contact   { --accent: #c4573a; } /* terracotta */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* soft paper grain */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+main, header.site-head, footer.site-foot { position: relative; z-index: 1; }
+
+/* ---------- Header + menu ---------- */
+header.site-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem clamp(1.2rem, 5vw, 4rem);
+}
+.logo {
+  font-family: var(--font-head); font-size: 1.35rem; font-weight: 600;
+  color: var(--ink); text-decoration: none; letter-spacing: .01em;
+}
+.logo span { color: var(--accent); }
+nav.menu ul { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; }
+nav.menu a {
+  color: var(--ink); text-decoration: none; font-family: var(--font-hand);
+  font-size: 1.5rem; line-height: 1; padding-bottom: .2rem;
+  border-bottom: 3px solid transparent;
+}
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-bottom-color: var(--accent); }
+.menu-btn {
+  display: none; background: none; border: 2px solid var(--ink); border-radius: 999px;
+  font-family: var(--font-hand); font-size: 1.4rem; padding: .1rem 1rem; color: var(--ink); cursor: pointer;
+}
+@media (max-width: 860px) {
+  .menu-btn { display: block; position: relative; z-index: 60; }
+  nav.menu {
+    position: fixed; inset: 0; z-index: 50; background: var(--paper);
+    display: none; align-items: center; justify-content: center;
+  }
+  nav.menu.open { display: flex; }
+  nav.menu ul { flex-direction: column; gap: 1.2rem; text-align: center; }
+  nav.menu a { font-size: 2.4rem; }
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap { width: min(1180px, 100% - 2.4rem); margin-inline: auto; }
+section { padding: clamp(2.5rem, 7vw, 6rem) 0; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.1; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+h3 { font-size: 1.35rem; }
+.note {
+  font-family: var(--font-hand); font-size: 1.6rem; color: var(--accent);
+  margin: 0 0 .6rem; transform: rotate(-2deg); display: inline-block;
+}
+.lead { font-size: clamp(1.2rem, 2.4vw, 1.5rem); max-width: 34ch; }
+.muted { color: var(--ink-soft); }
+.btn {
+  display: inline-block; margin-top: 1rem; padding: .55rem 1.4rem; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-family: var(--font-hand); font-size: 1.5rem;
+}
+
+/* ---------- Photo placeholders (replace with real photos) ---------- */
+.ph {
+  position: relative; display: grid; place-items: center; text-align: center;
+  min-height: 220px; padding: 1rem; border-radius: 6px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 35%, var(--paper)), color-mix(in srgb, var(--accent) 12%, var(--paper-deep)));
+  color: var(--ink-soft); font-family: var(--font-hand); font-size: 1.5rem;
+  box-shadow: 0 10px 24px -14px rgba(43,36,32,.45);
+}
+.ph.tall   { min-height: 420px; }
+.ph.wide   { min-height: 300px; }
+.ph.alt1   { background: linear-gradient(135deg, #e9c8a4, #f1e2c9); }
+.ph.alt2   { background: linear-gradient(135deg, #cfd9b4, #ece9cf); }
+.ph.alt3   { background: linear-gradient(135deg, #e8bfc8, #f4e1dd); }
+.ph.alt4   { background: linear-gradient(135deg, #bcd6e8, #e6eef0); }
+.ph.alt5   { background: linear-gradient(135deg, #d6bfd4, #eee3ea); }
+.tilt-l { transform: rotate(-2.2deg); }
+.tilt-r { transform: rotate(1.8deg); }
+
+/* ---------- Home ---------- */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.collage .ph:nth-child(1) { grid-row: span 2; min-height: 360px; }
+.collage .ph:nth-child(3) { margin-top: -1.5rem; }
+.themes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.themes li {
+  font-family: var(--font-hand); font-size: 1.4rem; padding: .1rem 1rem;
+  border: 2px solid var(--accent); border-radius: 999px; color: var(--ink);
+}
+.offset { margin-left: clamp(0rem, 8vw, 7rem); }
+.band { background: var(--paper-deep); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+
+/* ---------- Artwork ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 2rem; }
+.filters button {
+  font-family: var(--font-hand); font-size: 1.4rem; padding: .1rem 1.1rem; cursor: pointer;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px;
+}
+.filters button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.works { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.4rem 1.4rem; }
+.work { grid-column: span 4; }
+.work:nth-child(3n+2) { margin-top: 3rem; }
+.work:nth-child(5n+1) { grid-column: span 6; }
+.work:nth-child(5n+1) .ph { min-height: 340px; }
+.work h3 { margin: .8rem 0 .1rem; }
+.work .meta { font-family: var(--font-hand); font-size: 1.3rem; color: var(--accent); margin: 0; }
+.work p { margin: .3rem 0 0; }
+.work.hide { display: none; }
+@media (max-width: 860px) {
+  .works { grid-template-columns: 1fr; }
+  .work, .work:nth-child(5n+1) { grid-column: auto; margin-top: 0 !important; }
+  .work:nth-child(even) { margin-left: 1.2rem; }
+}
+
+/* ---------- Cards (projects etc.) ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2rem 1.6rem; }
+.card:nth-child(even) { margin-top: 2.5rem; }
+.card h3 { margin-top: .9rem; }
+.soon {
+  border: 2px dashed var(--accent); border-radius: 8px; padding: 2rem 1.5rem;
+  font-family: var(--font-hand); font-size: 1.6rem; color: var(--ink-soft); text-align: center;
+}
+@media (max-width: 860px) {
+  .hero, .two-col { grid-template-columns: 1fr; }
+  .card:nth-child(even) { margin-top: 0; }
+  .offset { margin-left: 0; }
+  .collage .ph:nth-child(1) { min-height: 280px; }
+}
+
+/* ---------- Footer + draft badge ---------- */
+footer.site-foot { padding: 2.5rem clamp(1.2rem, 5vw, 4rem) 4rem; color: var(--ink-soft); font-size: .95rem; }
+footer.site-foot .hand { font-family: var(--font-hand); font-size: 1.5rem; color: var(--accent); }
+.draft-badge {
+  position: fixed; left: .8rem; bottom: .8rem; z-index: 70;
+  background: rgba(43,36,32,.82); color: #fff; font: 12px/1.3 system-ui, sans-serif;
+  padding: .35rem .7rem; border-radius: 999px; letter-spacing: .02em;
+}
