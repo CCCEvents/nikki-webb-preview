@@ -42,7 +42,12 @@ body::before {
 }
 img { max-width: 100%; display: block; }
 a { color: var(--accent); text-underline-offset: 3px; }
-main, header.site-head, footer.site-foot { position: relative; z-index: 1; }
+/* main/footer sit above the paper grain (body::before, z-index 0).
+   The header is in its own higher stacking context so the position:fixed
+   phone menu is not trapped underneath main (that was why the menu was
+   unreadable and its links could not be tapped). */
+main, footer.site-foot { position: relative; z-index: 1; }
+header.site-head { position: relative; z-index: 2; }
 
 /* ---------- Header + menu ---------- */
 header.site-head {
@@ -66,14 +71,53 @@ nav.menu a:hover, nav.menu a[aria-current="page"] { border-bottom-color: var(--a
   font-family: var(--font-hand); font-size: 1.4rem; padding: .1rem 1rem; color: var(--ink); cursor: pointer;
 }
 @media (max-width: 860px) {
-  .menu-btn { display: block; position: relative; z-index: 60; }
+  .menu-btn {
+    display: block;
+    position: relative;
+    z-index: 210;
+    background: #f6efe3;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body.menu-open .menu-btn {
+    position: fixed;
+    top: max(0.9rem, env(safe-area-inset-top));
+    right: clamp(1.2rem, 5vw, 4rem);
+  }
   nav.menu {
-    position: fixed; inset: 0; z-index: 50; background: var(--paper);
-    display: none; align-items: center; justify-content: center;
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    /* solid opaque paper — do not use a translucent or inherited background */
+    background: #f6efe3;
+    color: #2b2420;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: max(4.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
   }
   nav.menu.open { display: flex; }
-  nav.menu ul { flex-direction: column; gap: 1.2rem; text-align: center; }
-  nav.menu a { font-size: 2.4rem; }
+  nav.menu ul { flex-direction: column; gap: 0.4rem; text-align: center; }
+  nav.menu a {
+    font-size: 2.6rem;
+    color: #2b2420;
+    display: inline-block;
+    padding: 0.55rem 0.8rem;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  body.menu-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
 }
 
 /* ---------- Layout helpers ---------- */
@@ -168,7 +212,8 @@ h3 { font-size: 1.35rem; }
 footer.site-foot { padding: 2.5rem clamp(1.2rem, 5vw, 4rem) 4rem; color: var(--ink-soft); font-size: .95rem; }
 footer.site-foot .hand { font-family: var(--font-hand); font-size: 1.5rem; color: var(--accent); }
 .draft-badge {
-  position: fixed; left: .8rem; bottom: .8rem; z-index: 70;
+  position: fixed; left: .8rem; bottom: .8rem; z-index: 3;
   background: rgba(43,36,32,.82); color: #fff; font: 12px/1.3 system-ui, sans-serif;
   padding: .35rem .7rem; border-radius: 999px; letter-spacing: .02em;
 }
+body.menu-open .draft-badge { visibility: hidden; }
