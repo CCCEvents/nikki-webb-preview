@@ -99,6 +99,7 @@ var PAGES = [
 (function () {
   var box = document.createElement("div");
   box.id = "lightbox";
+  box.style.display = "none"; /* hidden until opened, even if the stylesheet fails */
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
   box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><div class="lb-main"></div><div class="lb-thumbs" hidden></div>';
@@ -109,6 +110,7 @@ var PAGES = [
 
   function close() {
     box.classList.remove("open");
+    box.style.display = "none";
     main.innerHTML = "";
     thumbs.innerHTML = "";
     thumbs.hidden = true;
@@ -149,6 +151,7 @@ var PAGES = [
     lastFocus = document.activeElement;
     show(img.getAttribute("src"), img.alt, group);
     box.classList.add("open");
+    box.style.display = "";
     document.body.style.overflow = "hidden";
     box.querySelector(".lb-x").focus();
   }

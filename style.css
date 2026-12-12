@@ -6,6 +6,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light only;
   --bg: #ffffff;
   --ink: #111111;
   --ink-soft: #5a5a5a;
@@ -16,12 +17,18 @@
   --pad: clamp(1.2rem, 4vw, 3.5rem);
 }
 
+/* Force a light page even when the phone is in Dark Mode (iOS Safari). */
+html {
+  color-scheme: light only;
+  background-color: #ffffff;
+  color: #111111;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background-color: #ffffff;
+  color: #111111;
   font-family: var(--font);
   font-size: 1rem;
   font-weight: 400;
@@ -36,6 +43,9 @@ a:hover { color: var(--ink-soft); }
 
 main, footer.site-foot { position: relative; z-index: 1; }
 header.site-head { position: relative; z-index: 2; }
+
+/* Overlays stay hidden until opened */
+#lightbox:not(.open) { display: none !important; }
 
 /* ---------- Header + menu ---------- */
 header.site-head {
