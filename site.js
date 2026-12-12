@@ -32,8 +32,9 @@ var PAGES = [
     nav.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.textContent = open ? "Close" : "Menu";
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
     if (open) {
+      btn.focus({ preventScroll: true });
       scrollY = window.scrollY || window.pageYOffset || 0;
       document.body.style.top = "-" + scrollY + "px";
     } else {
@@ -48,12 +49,17 @@ var PAGES = [
       return '<li><a href="' + p.file + '"' + cur + ">" + p.label + "</a></li>";
     }).join("");
     head.insertAdjacentHTML("beforeend",
-      '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>' +
+      '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">' +
+      '<span class="menu-label" aria-hidden="true">Menu</span>' +
+      '<span class="x-icon" aria-hidden="true"></span></button>' +
       '<nav class="menu" id="menu" aria-label="Main"><ul>' + items + "</ul></nav>");
     btn = head.querySelector(".menu-btn");
     nav = head.querySelector("nav.menu");
     btn.addEventListener("click", function () {
       setOpen(!nav.classList.contains("open"));
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && nav.classList.contains("open")) setOpen(false);
     });
     nav.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
@@ -61,6 +67,12 @@ var PAGES = [
       });
     });
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Tab" && nav.classList.contains("open")) {
+        var f = [btn].concat(Array.prototype.slice.call(nav.querySelectorAll("a")));
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i === -1)) { e.preventDefault(); f[0].focus(); }
+      }
       if (e.key === "Escape" && nav.classList.contains("open")) {
         setOpen(false);
         btn.focus();
