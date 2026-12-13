@@ -307,3 +307,80 @@ body.menu-open .draft-badge { visibility: hidden; }
 }
 #lightbox .lb-thumbs button.on { border-color: var(--ink); }
 #lightbox .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- CV page ----------
+   Typographic, gallery-style CV: quiet section headings, aligned year column. */
+/* Eight menu items now: keep the logo and "Other work" on one line on narrow desktops. */
+.logo { white-space: nowrap; }
+@media (min-width: 861px) { nav.menu a { white-space: nowrap; } }
+@media (min-width: 861px) and (max-width: 1000px) { nav.menu ul { gap: 1.4rem; } }
+
+.cv .wrap { max-width: 1100px; }
+.cv-top { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.cv-top h1 { margin-bottom: .8rem; }
+.cv-role { margin: 0; font-size: 1.05rem; font-weight: 400; }
+.cv-disc { margin: .1rem 0 0; color: var(--ink-soft); }
+.cv-download { margin: 1.4rem 0 0; font-size: .9rem; letter-spacing: .04em; }
+.cv-sec {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 4vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--line);
+}
+.cv-sec h2 {
+  font-size: .78rem; font-weight: 400; line-height: 1.6;
+  letter-spacing: .14em; color: var(--ink-soft);
+  margin: .15rem 0 0;
+}
+.cv-body { max-width: 44rem; }
+.cv-body p { margin: 0; }
+.cv-list { margin: 0; }
+.cv-row {
+  display: grid; grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: .1rem 1.5rem; align-items: baseline;
+  padding: .7rem 0;
+}
+.cv-list .cv-row:first-child { padding-top: 0; }
+.cv-list .cv-row:last-child { padding-bottom: 0; }
+.cv-row + .cv-row { border-top: 1px solid var(--line); }
+.cv-row dt { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cv-row dd { margin: 0; }
+.cv-item { display: block; }
+.cv-where { display: block; color: var(--ink-soft); }
+.cv-projects .cv-row { padding: 1.1rem 0; }
+.cv-projects .cv-item { font-weight: 500; }
+.cv-projects dd p { margin-top: .35rem; color: var(--ink); }
+.cv-plain { list-style: none; margin: 0; padding: 0; }
+.cv-plain li + li { margin-top: .45rem; }
+.cv-sub { margin-top: .5rem; }
+.cv-skills {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 2rem;
+}
+
+@media (max-width: 860px) {
+  .cv-sec { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+@media (max-width: 560px) {
+  .cv-row { grid-template-columns: 7.4rem minmax(0, 1fr); gap: .1rem 1rem; }
+  .cv-row dt { font-size: .92rem; }
+  .cv-skills { grid-template-columns: 1fr; }
+}
+
+/* Printing / PDF: just the CV, without the site menu, footer or draft badge. */
+@media print {
+  header.site-head, footer.site-foot, .draft-badge, .cv-download, #lightbox { display: none !important; }
+  .cv, section.cv { padding: 0; }
+  .cv-sec h2 { break-after: avoid; }
+  .cv-row { break-inside: avoid; }
+  a { text-decoration: none; }
+  /* Tighter spacing so the PDF CV fits on two A4 pages. */
+  body { font-size: 10.5pt; line-height: 1.5; }
+  .cv-top { padding-bottom: 1.2rem; }
+  .cv-top h1 { font-size: 2.2rem; }
+  .cv-sec { padding: 1rem 0; gap: .6rem 2.5rem; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+  .cv-row { padding: .4rem 0; }
+  .cv-projects .cv-row { padding: .6rem 0; }
+}
+@page { size: A4; margin: 14mm 15mm; }
+@media print { body { zoom: 0.88; } }

@@ -13,6 +13,7 @@ var PAGES = [
   { file: "workshops.html",label: "Workshops" },
   { file: "other-work.html", label: "Other work" },
   { file: "about.html",    label: "About" },
+  { file: "cv.html",       label: "CV" },
   { file: "contact.html",  label: "Contact" }
 ];
 
