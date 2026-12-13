@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NIKKI WEBB — small helper script
+   NIKKI LEE — small helper script
    1) Builds the menu on every page (edit the PAGES list below to rename a page)
    2) Opens/closes the phone menu
    3) Makes the filter buttons on the Artwork page work

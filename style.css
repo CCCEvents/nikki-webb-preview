@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NIKKI WEBB — STYLE SHEET (v3, December 2026)
+   NIKKI LEE — STYLE SHEET (v3, December 2026)
    Gallery style after Nikki's feedback: white background, near-black text,
    clean sans-serif, straight full photos. The artwork is the only colour.
    You normally don't need to touch this file.
@@ -384,3 +384,21 @@ body.menu-open .draft-badge { visibility: hidden; }
 }
 @page { size: A4; margin: 14mm 15mm; }
 @media print { body { zoom: 0.88; } }
+
+/* ---------- About page (Nikki's About Me text, December 2026) ---------- */
+.about-name { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; margin: 0 0 .2rem; }
+.about-role {
+  margin: 0 0 2rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+}
+.about-lead { max-width: 40ch; margin-bottom: 1.6rem; }
+.about-text p + p { margin-top: 1.1rem; }
+/* Portrait slot: hidden until images/portrait.jpg exists (the missing image removes itself). */
+.page-about .ph:not(:has(> img)) { display: none; }
+
+/* ---------- Artwork: Recent work ---------- */
+.recent-head {
+  font-size: .78rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); margin: 2.5rem 0 1.5rem;
+}
+.recent-works { margin-bottom: 1rem; }
+.recent-works + .filters { margin-top: 3rem; }
