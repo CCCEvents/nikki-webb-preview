@@ -402,3 +402,6 @@ body.menu-open .draft-badge { visibility: hidden; }
 }
 .recent-works { margin-bottom: 1rem; }
 .recent-works + .filters { margin-top: 3rem; }
+
+/* ---------- Artwork: Work in progress (same style as Recent work) ---------- */
+.wip-works + .filters { margin-top: 3rem; }

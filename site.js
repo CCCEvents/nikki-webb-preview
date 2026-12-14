@@ -87,7 +87,8 @@ var PAGES = [
       buttons.forEach(function (x) { x.classList.remove("on"); });
       b.classList.add("on");
       var f = b.getAttribute("data-filter");
-      document.querySelectorAll(".work").forEach(function (w) {
+      /* Only the main artwork list is filtered; Recent work and Work in progress stay visible. */
+      document.querySelectorAll(".works:not(.recent-works) .work").forEach(function (w) {
         var show = f === "all" || (w.getAttribute("data-cat") || "").indexOf(f) !== -1;
         w.classList.toggle("hide", !show);
       });
