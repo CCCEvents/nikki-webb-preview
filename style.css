@@ -405,3 +405,9 @@ body.menu-open .draft-badge { visibility: hidden; }
 
 /* ---------- Artwork: Work in progress (same style as Recent work) ---------- */
 .wip-works + .filters { margin-top: 3rem; }
+
+/* Work in progress: group label for the projection photos, same quiet style as the section headings */
+.wip-subhead {
+  font-size: .78rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); margin: 2rem 0 1.5rem;
+}
