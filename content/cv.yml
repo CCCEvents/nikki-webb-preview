@@ -1,0 +1,81 @@
+# CV PAGE (and the CV PDF). Edited in Pages CMS (CV).
+page_note: CV
+name: Nikki Lee
+role: Artist
+disciplines: Fine Art, Sculpture, Installation & Performance
+download_label: Download CV (PDF)
+sections:
+- heading: ARTIST PROFILE
+  text: An emerging interdisciplinary artist working across sculpture, installation, textiles, mixed media and performance. My practice explores identity, memory, transformation and the relationship between the personal and the collective. Drawing on lived experience, cultural influences and experimental processes, I explore the relationship between materials, space, impermanence and human experience.
+- heading: EDUCATION
+  entries:
+  - when: 2022–2027 (expected)
+    title: BA (Hons) Fine Art
+    place: Northbrook College, West Durrington
+  - when: 2020–2021
+    title: Foundation Degree in Art and Design – Distinction
+  - when: 2019–2020
+    title: Level 2 Art and Design
+    place: Brighton
+- heading: SELECTED EXHIBITIONS
+  entries:
+  - when: '2026'
+    place: Marine Workshops, Newhaven
+  - when: '2025'
+    place: Corridor Gallery, Northbrook College, West Durrington
+  - when: '2024'
+    place: Corridor Gallery, Northbrook College, West Durrington
+  - when: '2023'
+    place: Corridor Gallery, Northbrook College, West Durrington
+  - when: '2022'
+    place: Corridor Gallery, Northbrook College, West Durrington
+  - when: Year TBC
+    place: Worthing Town Hall Exhibition
+- heading: FORTHCOMING EXHIBITIONS
+  entries:
+  - when: May 2027
+    place: Northbrook College Degree Show
+- heading: SELECTED RESEARCH & ARTISTIC PROJECTS
+  entries:
+  - when: 2025–2026
+    title: 'Study of Ephemeral Art: Memory, Place and Impermanence'
+    description: Dissertation research exploring ephemeral art and the relationship between memory, place and impermanence.
+  - when: 2025–Present
+    title: Projection Mapping & Mixed-Media Installation
+    description: Exploration of projection mapping, spatial relationships, light and mixed-media installation.
+  - when: 2023–Present
+    title: Textile, Wrapping & Cocoon-Based Sculpture
+    description: Ongoing sculptural experimentation exploring identity, transformation, materiality and the use of textiles and wrapping.
+  - when: ''
+    title: 'Installation & Sculpture: Identity and Transformation'
+    description: Exploration of personal identity, transformation and the relationship between materials, space and lived experience.
+- heading: PROFESSIONAL DEVELOPMENT & WORKSHOPS
+  bullets:
+  - Abigail Norris – Immortal Apples, Eternal Eggs (workshop).
+  - Chihiro – Alcohol Ink Techniques (workshop).
+- heading: PERFORMANCE & THEATRE EXPERIENCE
+  entries:
+  - when: 2001–2006
+    title: Theatre & Performance – Germany
+    bullets:
+    - Plaza Suite – Theatre performance.
+    - The Odd Couple – Theatre performance.
+    - Macbeth – Theatre performance.
+    - St Patrick's Day celebrations – Live performance.
+    - Participated in the filming of a Shakespeare film in Stuttgart, Germany.
+  - when: 2009–2010
+    title: Stand-up Comedy
+    description: Performed in five live stand-up comedy shows.
+- heading: PERFORMANCE AS AN ARTISTIC PRACTICE
+  text: Experience in live performance, theatrical expression, storytelling and audience engagement. An interest in the relationship between performance, identity, embodiment and creative expression.
+- heading: ARTISTIC SKILLS & PROCESSES
+  skills:
+  - Sculpture and 3D construction
+  - Installation art
+  - Mixed-media practice
+  - Textile and fabric manipulation
+  - Painting and experimental surface techniques
+  - Projection mapping and digital media
+  - Spatial and exhibition installation
+  - Performance and theatrical expression
+  - Experimental and material-led processes

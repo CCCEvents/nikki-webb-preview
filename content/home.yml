@@ -1,0 +1,32 @@
+# HOME PAGE. Edited in Pages CMS (Home).
+hero_image: /images/this-way-that-way.jpg
+hero_image_description: This Way That Way
+intro_note: Artist · Linguist · Fine Artist
+name: Nikki Lee
+lead: I'm a fine artist, working with sculpture, textiles and installation.
+intro: My work lives in the space between holding on and letting go — exploring impermanence, memory, loss, the natural world and the quiet threads that connect us to one another.
+themes:
+- impermanence
+- memory
+- loss
+- nature
+- human connection
+- material
+- care
+- time
+button_label: See the artwork
+statement_note: a little about the work
+statement_heading: Materials that change
+statement_text: |-
+  I'm drawn to materials that change: fabric that frays, things that grow, decay and return. Making is how I sit with what can't be kept — and how I find connection in it.
+
+  Based in the UK.
+statement_link_label: More about me →
+featured_note: from the artwork page
+featured:
+- title: This Way That Way
+  image: /images/this-way-that-way.jpg
+- title: Hug Me
+  image: /images/hug-me.jpg
+- title: Grief Blanket
+  image: /images/grief-blanket.jpg

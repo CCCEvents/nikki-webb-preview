@@ -1,0 +1,135 @@
+# ARTWORK PAGE. Edited in Pages CMS (Artwork). Order in each list = order on the page.
+page_note: sculpture · textiles · installation · experimental
+title: Artwork
+lead: Working with sculpture, textiles and installation.
+recent_work_heading: Recent work
+recent_work:
+- image: /images/recent-mannequin.jpg
+  description: Mannequin in a white damask dress tied with rope, with a head made from wire and rope, and small black cubes wrapped in yellow and turquoise thread pinned to the dress and the wall
+- image: /images/recent-cubes-floor.jpg
+  description: Installation of dozens of black thread-wrapped cubes spilling across white cloth on the floor from a draped curtain
+work_in_progress_heading: Work in progress
+work_in_progress:
+- image: /images/wip-wrapper-mosaic-2.jpg
+  description: 'Saudade – The shape of what''s missing: overhead view of a circular mosaic of small triangles cut from coloured crisp packets in orange, purple, gold and red on a white disc, with blue and green triangles in the centre'
+  title: Saudade – The shape of what's missing
+  caption: Wood, crisp packets, 2025, 70 cm.
+- image: /images/wip-wrapper-mosaic.jpg
+  description: 'Saudade – The shape of what''s missing: circular mosaic of small triangles cut from coloured crisp packets in orange, purple, gold and red on a white disc, with a cluster of blue and green pieces in the centre, on black'
+  title: Saudade – The shape of what's missing
+  caption: Wood, crisp packets, 2025, 70 cm.
+- image: /images/wip-leaf-mandala.jpg
+  description: Nikki's arm arranging a circular mandala of dark leaves, feathers, orange and pink cut shapes and a ring of pale pebbles on a black surface, under UV light
+work_in_progress_groups:
+- heading: Projection onto body
+  photos:
+  - image: /images/wip-projection-1-veins-back.jpg
+    description: Image of red veins projected onto a person's bare back and arms
+  - image: /images/wip-projection-2-bark-side.jpg
+    description: Image of tree bark with a yellow leaf projected onto a bare torso and arm, side view
+  - image: /images/wip-projection-3-colour-chest.jpg
+    description: Colourful abstract light and leaf shapes projected onto a bare chest and arm
+  - image: /images/wip-projection-4-torso-jeans.jpg
+    description: Image of woven wood and straw shapes projected onto a bare torso above jeans
+artworks:
+- title: This Way That Way
+  section: Installation
+  caption: Mattress, tights, 2024.
+  image: /images/this-way-that-way.jpg
+- title: Hug Me
+  section: Sculpture
+  caption: Stuffed tights, duvet stuffing, 2024.
+  image: /images/hug-me.jpg
+- title: Grief Blanket
+  section: Textiles
+  caption: Material, thread, ash, hair, 2025.
+  image: /images/grief-blanket.jpg
+- title: Here I Am, Now I'm Gone
+  section: Sculpture
+  caption: Flashing, duvet stuffing, wire, 2023.
+  image: /images/here-i-am-now-im-gone.jpg
+  more_images:
+  - /images/here-i-am-now-im-gone-2.jpg
+  - /images/here-i-am-now-im-gone-3.jpg
+- title: Untitled (flower wall)
+  section: Installation
+  caption: Paper flowers, mattress springs, living plants.
+  image: /images/flower-wall.jpg
+- title: Mono no aware
+  section: Sculpture
+  caption: Rubber strips, textile fibre.
+  image: /images/black-cone.jpg
+- title: Hüzün
+  section: Experimental
+  caption: Mattress springs, spray paint, fabric.
+  image: /images/painted-springs.jpg
+- title: Aufblühen
+  section: Experimental
+  caption: Paper flowers, pipe cleaners, felted fibre.
+  image: /images/paper-flowers-felt.jpg
+- title: Untitled (hanging pods)
+  section: Installation
+  caption: Installation with sound (video).
+  image: /images/hanging-pods-poster.jpg
+  video: /images/hanging-pods.mp4
+- title: Untitled (crossed tights)
+  section: Sculpture
+  caption: Tights.
+  image: /images/crossed-tights.jpg
+- title: Untitled (tights web)
+  section: Installation
+  caption: Tights, hooks.
+  image: /images/tights-web.jpg
+- title: Untitled (hanging forms)
+  section: Installation
+  caption: Tights, wood, mixed media.
+  image: /images/hanging-forms.jpg
+- title: Untitled (grey hanging form)
+  section: Sculpture
+  caption: Lace, chicken wire, rope, mixed media.
+  image: /images/grey-hanging-form.jpg
+- title: Untitled (blue tights)
+  section: Textiles
+  caption: Tights, mixed media.
+  image: /images/blue-tights.jpg
+- title: Untitled (backlit form)
+  section: Experimental
+  caption: Tights.
+  image: /images/backlit-form.jpg
+- title: Untitled (blue column)
+  section: Experimental
+  caption: Plastic, light.
+  image: /images/blue-column.jpg
+- title: Sehnsucht
+  section: Experimental
+  caption: Folded book pages.
+  image: /images/book-rosettes.jpg
+- title: Untitled (white relief)
+  section: Sculpture
+  caption: Mixed media.
+  image: /images/white-relief.jpg
+- title: Untitled (lit circle)
+  section: Experimental
+  caption: Mixed media, light.
+  image: /images/lit-circle.jpg
+- title: Untitled (framed triangles)
+  section: Experimental
+  caption: Frame, mixed media.
+  image: /images/framed-triangles.jpg
+- title: Dépaysement
+  section: Installation
+  caption: Mattress springs, paint, light.
+  image: /images/suspended-springs.jpg
+- title: Untitled (wall web)
+  section: Installation
+  caption: Tights.
+  image: /images/wall-web.jpg
+- title: Bruchstücke
+  section: Installation
+  caption: Spray foam, wire.
+  image: /images/white-strand.jpg
+  more_images:
+  - /images/white-strand-2.jpg
+  - /images/white-strand-3.jpg
+  - /images/white-strand-4.jpg
+  note: Made during my recovery from a severely broken ankle in my third year. Pieces of spray foam strung on wire, as bones — a slow line of healing, piece by piece.
