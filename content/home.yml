@@ -1,5 +1,5 @@
 # HOME PAGE. Edited in Pages CMS (Home).
-hero_image: /images/this-way-that-way.jpg
+hero_image: /images/this-way-that-way-v2.jpg
 hero_image_description: This Way That Way
 intro_note: Artist · Linguist · Fine Artist
 name: Nikki Lee
@@ -25,7 +25,7 @@ statement_link_label: More about me →
 featured_note: from the artwork page
 featured:
 - title: This Way That Way
-  image: /images/this-way-that-way.jpg
+  image: /images/this-way-that-way-v2.jpg
 - title: Hug Me
   image: /images/hug-me.jpg
 - title: Grief Blanket
